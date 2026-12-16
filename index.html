@@ -12,6 +12,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome untuk Ikon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js untuk Musik Piano Romantis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
     <!-- Canvas Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
@@ -153,99 +155,52 @@
     <div id="hearts-container"></div>
 
     <!-- ===================================================================== -->
-    <!-- 1. LOCK SCREEN (PIN ENTRY)                                            -->
+    <!-- MAIN CONTENT (LANGSUNG TAMPIL TANPA PIN)                             -->
     <!-- ===================================================================== -->
-    <section id="lock-screen" class="relative z-10 min-h-screen flex flex-col items-center justify-center p-5 transition-all duration-700">
-        <div class="glass-card w-full max-w-sm rounded-3xl p-7 text-center relative overflow-hidden">
-            <!-- Dekorasi sudut -->
-            <div class="absolute -top-6 -right-6 w-24 h-24 bg-rose-200/50 rounded-full blur-xl"></div>
-            <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-pink-300/40 rounded-full blur-xl"></div>
-
-            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-tr from-rose-400 to-pink-300 flex items-center justify-center text-white text-2xl shadow-lg shadow-rose-300/50 animate-float">
-                <i class="fa-solid fa-lock"></i>
-            </div>
-
-            <h1 class="font-serif text-2xl font-bold text-rose-900 mb-1">Ruang Rahasia Kita</h1>
-            <p class="text-xs text-rose-700/80 mb-4">Masukkan PIN spesial untuk membuka pesan dari hatiku ❤️</p>
-
-            <!-- Clue Box -->
-            <div class="bg-rose-50/90 border border-rose-200 rounded-2xl px-3 py-2 mb-5">
-                <p class="text-xs font-semibold text-rose-600">
-                    <i class="fa-solid fa-cake-candles mr-1"></i> Clue: Tanggal, Bulan & Tahun Lahir Kamu Sayang 🎂
-                </p>
-                <p class="text-[11px] text-rose-400 mt-0.5">(Format: DDMMYYYY atau DDMMYY)</p>
-            </div>
-
-            <!-- PIN Dots Display -->
-            <div id="pin-display-wrapper" class="mb-5">
-                <div id="pin-dots" class="flex justify-center items-center gap-2.5 h-8">
-                    <!-- Dots akan di-render lewat JS -->
-                </div>
-                <p id="pin-error" class="text-xs text-rose-600 font-semibold mt-2 h-4 opacity-0 transition-opacity duration-300">
-                    Yah salah sayang, coba ingat lagi tanggal lahir kamu 🥺
-                </p>
-            </div>
-
-            <!-- Keypad Angka Interaktif -->
-            <div class="grid grid-cols-3 gap-3 max-w-[260px] mx-auto select-none">
-                <button onclick="pressKey('1')" class="keypad-btn h-14 rounded-2xl bg-white/90 hover:bg-rose-100 active:scale-90 text-xl font-bold text-rose-900 shadow-sm border border-rose-100 transition">1</button>
-                <button onclick="pressKey('2')" class="keypad-btn h-14 rounded-2xl bg-white/90 hover:bg-rose-100 active:scale-90 text-xl font-bold text-rose-900 shadow-sm border border-rose-100 transition">2</button>
-                <button onclick="pressKey('3')" class="keypad-btn h-14 rounded-2xl bg-white/90 hover:bg-rose-100 active:scale-90 text-xl font-bold text-rose-900 shadow-sm border border-rose-100 transition">3</button>
-                <button onclick="pressKey('4')" class="keypad-btn h-14 rounded-2xl bg-white/90 hover:bg-rose-100 active:scale-90 text-xl font-bold text-rose-900 shadow-sm border border-rose-100 transition">4</button>
-                <button onclick="pressKey('5')" class="keypad-btn h-14 rounded-2xl bg-white/90 hover:bg-rose-100 active:scale-90 text-xl font-bold text-rose-900 shadow-sm border border-rose-100 transition">5</button>
-                <button onclick="pressKey('6')" class="keypad-btn h-14 rounded-2xl bg-white/90 hover:bg-rose-100 active:scale-90 text-xl font-bold text-rose-900 shadow-sm border border-rose-100 transition">6</button>
-                <button onclick="pressKey('7')" class="keypad-btn h-14 rounded-2xl bg-white/90 hover:bg-rose-100 active:scale-90 text-xl font-bold text-rose-900 shadow-sm border border-rose-100 transition">7</button>
-                <button onclick="pressKey('8')" class="keypad-btn h-14 rounded-2xl bg-white/90 hover:bg-rose-100 active:scale-90 text-xl font-bold text-rose-900 shadow-sm border border-rose-100 transition">8</button>
-                <button onclick="pressKey('9')" class="keypad-btn h-14 rounded-2xl bg-white/90 hover:bg-rose-100 active:scale-90 text-xl font-bold text-rose-900 shadow-sm border border-rose-100 transition">9</button>
-                
-                <button onclick="clearPin()" class="h-14 rounded-2xl bg-rose-100/70 hover:bg-rose-200 active:scale-90 text-xs font-bold text-rose-700 transition flex items-center justify-center">
-                    Hapus
-                </button>
-                <button onclick="pressKey('0')" class="keypad-btn h-14 rounded-2xl bg-white/90 hover:bg-rose-100 active:scale-90 text-xl font-bold text-rose-900 shadow-sm border border-rose-100 transition">0</button>
-                <button onclick="backspacePin()" class="h-14 rounded-2xl bg-rose-100/70 hover:bg-rose-200 active:scale-90 text-base font-bold text-rose-700 transition flex items-center justify-center" aria-label="Hapus satu angka">
-                    <i class="fa-solid fa-delete-left"></i>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- MAIN CONTENT (TERSEMBUNYI SAMPAI PIN BENAR)                            -->
-    <!-- ===================================================================== -->
-    <main id="main-content" class="hidden relative z-10 pb-20">
+    <main id="main-content" class="relative z-10 pb-20">
         
         <!-- 2. STICKY MUSIC PLAYER BAR -->
         <header class="sticky top-3 z-40 px-4 max-w-lg mx-auto">
-            <div id="music-player-bar" class="glass-card rounded-full px-4 py-2.5 flex items-center justify-between gap-3 border border-rose-200/80 shadow-md">
-                <div class="flex items-center gap-3 overflow-hidden">
+            <div id="music-player-bar" class="glass-card rounded-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 border border-rose-200/80 shadow-md">
+                <div class="flex items-center gap-2.5 overflow-hidden">
                     <button id="play-pause-btn" onclick="toggleMusic()" class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-r from-rose-500 to-pink-400 text-white flex items-center justify-center shadow-md active:scale-95 transition">
                         <i id="play-icon" class="fa-solid fa-play ml-0.5"></i>
                     </button>
                     <div class="overflow-hidden">
-                        <p class="text-xs font-bold text-rose-900 truncate">Untukmu yang Paling Aku Sayang</p>
-                        <p class="text-[11px] text-rose-500 truncate">Melodi Rindu &bull; Piano Lembut</p>
+                        <p id="music-title" class="text-xs font-bold text-rose-900 truncate">Untukmu yang Paling Aku Sayang</p>
+                        <p id="music-subtitle" class="text-[11px] text-rose-500 truncate">Melodi Rindu &bull; Piano Romantis</p>
                     </div>
                 </div>
-                <!-- Equalizer Visualizer -->
-                <div id="visualizer" class="flex items-end gap-1 h-5 px-2 shrink-0">
-                    <div class="eq-bar h-2"></div>
-                    <div class="eq-bar h-3"></div>
-                    <div class="eq-bar h-1.5"></div>
-                    <div class="eq-bar h-2.5"></div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <!-- Tombol Pilih Lagu MP3 dari HP -->
+                    <label for="upload-audio-input" title="Pilih Lagu MP3 dari HP" class="px-2.5 py-1.5 rounded-full bg-rose-100/90 hover:bg-rose-200 text-rose-700 text-[11px] font-bold cursor-pointer transition flex items-center gap-1 active:scale-95">
+                        <i class="fa-solid fa-music"></i> <span class="hidden sm:inline">Ganti Lagu</span><span class="sm:hidden">Lagu</span>
+                    </label>
+                    <input type="file" id="upload-audio-input" accept="audio/*" class="hidden" onchange="handleAudioUpload(event)">
+
+                    <!-- Equalizer Visualizer -->
+                    <div id="visualizer" class="flex items-end gap-1 h-5 px-1 shrink-0">
+                        <div class="eq-bar h-2"></div>
+                        <div class="eq-bar h-3"></div>
+                        <div class="eq-bar h-1.5"></div>
+                        <div class="eq-bar h-2.5"></div>
+                    </div>
                 </div>
             </div>
+            <!-- Elemen Audio untuk Lagu MP3 Pilihan -->
+            <audio id="custom-audio" loop></audio>
         </header>
 
         <!-- HERO GREETING -->
         <section class="text-center px-5 pt-8 pb-4 max-w-lg mx-auto">
             <span class="inline-block px-3.5 py-1 rounded-full bg-white/80 text-rose-600 text-xs font-bold tracking-wide shadow-sm mb-3">
-                ✨ Spesial Untukmu, Sayangkuu ✨
+                ✨ Spesial Untukmu, Sayangg 💞✨
             </span>
             <h1 class="font-script text-4xl sm:text-5xl text-rose-700 font-bold leading-tight mb-2">
-                Maafin Aku Ya, Cantik...
+                Sayangg, Aku Mau Jujur...
             </h1>
             <p class="text-sm text-rose-800/80 leading-relaxed">
-                Bacalah pelan-pelan ya sayang, ini semua isi hati aku yang kadang susah banget aku ucapin langsung ke kamu.
+                Aku harap beb jangan marah dan baca ini pelan-pelan ya... Ini murni dari lubuk hati aku yang paling dalam buat kamu.
             </p>
         </section>
 
@@ -310,14 +265,14 @@
             <div id="forgive-box" class="glass-card rounded-3xl p-7 text-center relative min-h-[260px] flex flex-col items-center justify-center">
                 <div id="question-state">
                     <div class="text-4xl mb-3 animate-bounce">🥺👉👈</div>
-                    <h3 class="font-serif text-2xl font-bold text-rose-900 mb-2">Maafin Aku Ya Sayang?</h3>
+                    <h3 class="font-serif text-2xl font-bold text-rose-900 mb-2">Kita Lanjut & Perbaiki Bareng Ya, Beb?</h3>
                     <p class="text-xs sm:text-sm text-rose-700/80 mb-6">
-                        Jangan marah dan jangan ngambek lagi ya... Aku janji bakal terus belajar jadi lebih baik buat kamu.
+                        Aku nggak mau hubungan kita ngegantung dan retak karena kesalahanku. Kasih aku kesempatan buat buktiin kalau aku benar-benar berubah buat kamu ya...
                     </p>
 
                     <div id="button-arena" class="flex flex-wrap items-center justify-center gap-4 relative min-h-[110px] w-full py-2">
                         <button id="yes-btn" onclick="acceptApology()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold text-sm shadow-lg shadow-rose-300/60 hover:scale-105 active:scale-95 transition z-10">
-                            Iya, Aku Maafin 💖
+                            Iya, Kita Lanjut Sayang 💖
                         </button>
 
                         <button id="no-btn" onmouseover="dodgeButton()" onclick="dodgeButton(event)" ontouchstart="dodgeButton(event)" class="px-5 py-3.5 rounded-2xl bg-white text-rose-700 border border-rose-200 font-bold text-sm shadow-md z-20">
@@ -329,9 +284,9 @@
                 <!-- Pesan Setelah Dimaafkan -->
                 <div id="accepted-state" class="hidden animate-fade-in">
                     <div class="text-5xl mb-3">🥰💖🎉</div>
-                    <h3 class="font-script text-3xl sm:text-4xl font-bold text-rose-700 mb-2">Yeay! Makasih Sayangkuu!</h3>
+                    <h3 class="font-script text-3xl sm:text-4xl font-bold text-rose-700 mb-2">Makasih Banyak Bebkuu!</h3>
                     <p class="text-sm text-rose-800 leading-relaxed mb-4">
-                        Aku sayang banget sama kamu, hari ini, besok, dan seterusnya. Jangan ngambek lagi ya cantik, sini peluk jauh dulu! 🤗❤️
+                        Kamu orang pertama yang bakal ngeliat perubahan aku. Makasih udah kasih aku kesempatan dan kepercayaan lagi, Sayangg. Aku sayang banget sama kamu! 🤗❤️
                     </p>
                     <button onclick="triggerHeartRain()" class="px-5 py-2.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold hover:bg-rose-200 transition">
                         Kirim Cinta Lagi 💕
@@ -362,149 +317,130 @@
 
     <script>
         /* ===================================================================
-           1. LOGIKA PIN LOCK SCREEN (27122011 ATAU 271211)
+           1. INISIALISASI LANGSUNG & AUTO-START MUSIK SAAT INTERAKSI PERTAMA
            =================================================================== */
-        let currentPin = "";
-        const validPins = ["27122011", "271211"];
-        const maxPinLength = 8;
-
-        function renderPinDots() {
-            const dotsContainer = document.getElementById("pin-dots");
-            if (!dotsContainer) return;
-            dotsContainer.innerHTML = "";
-            const totalDots = currentPin.length > 6 ? 8 : 6;
-            for (let i = 0; i < totalDots; i++) {
-                const dot = document.createElement("span");
-                const isFilled = i < currentPin.length;
-                dot.className = `w-3.5 h-3.5 rounded-full transition-all duration-200 ${
-                    isFilled 
-                    ? "bg-rose-500 scale-110 shadow-sm shadow-rose-400" 
-                    : "bg-rose-200/80 border border-rose-300"
-                }`;
-                dotsContainer.appendChild(dot);
+        let hasAutoStarted = false;
+        function handleFirstInteraction() {
+            if (!hasAutoStarted && !isPlaying) {
+                hasAutoStarted = true;
+                startMusic();
             }
+            document.removeEventListener("click", handleFirstInteraction);
+            document.removeEventListener("touchstart", handleFirstInteraction);
         }
 
-        function pressKey(num) {
-            if (currentPin.length >= maxPinLength) return;
-            currentPin += num;
-            document.getElementById("pin-error").classList.add("opacity-0");
-            renderPinDots();
-
-            if (validPins.includes(currentPin)) {
-                unlockApp();
-            } else if (currentPin.length === maxPinLength) {
-                triggerPinError();
-            }
-        }
-
-        function backspacePin() {
-            if (currentPin.length > 0) {
-                currentPin = currentPin.slice(0, -1);
-                document.getElementById("pin-error").classList.add("opacity-0");
-                renderPinDots();
-            }
-        }
-
-        function clearPin() {
-            currentPin = "";
-            document.getElementById("pin-error").classList.add("opacity-0");
-            renderPinDots();
-        }
-
-        function triggerPinError() {
-            const wrapper = document.getElementById("pin-display-wrapper");
-            const errorMsg = document.getElementById("pin-error");
-            wrapper.classList.add("animate-shake");
-            errorMsg.classList.remove("opacity-0");
-            setTimeout(() => {
-                wrapper.classList.remove("animate-shake");
-                currentPin = "";
-                renderPinDots();
-            }, 650);
-        }
-
-        function unlockApp() {
-            const lockScreen = document.getElementById("lock-screen");
-            const mainContent = document.getElementById("main-content");
-
-            // Mulai musik romantis otomatis saat layar terbuka
+        window.addEventListener("load", () => {
+            triggerHeartRain();
             startMusic();
-
-            lockScreen.classList.add("opacity-0", "scale-95", "pointer-events-none");
-            setTimeout(() => {
-                lockScreen.classList.add("hidden");
-                mainContent.classList.remove("hidden");
-                triggerHeartRain();
-            }, 500);
-        }
-
-        renderPinDots();
+            document.addEventListener("click", handleFirstInteraction, { once: true });
+            document.addEventListener("touchstart", handleFirstInteraction, { once: true });
+        });
 
         /* ===================================================================
-           2. WEB AUDIO API ROMANTIC PIANO SYNTHESIZER (TANPA URL EKSTERNAL)
+           2. PEMUTAR MUSIK ROMANTIS (TONE.JS PIANO + UPLOAD LAGU MP3 LOKAL)
            =================================================================== */
-        let audioCtx = null;
         let isPlaying = false;
-        let melodyInterval = null;
-        let noteStep = 0;
+        let pianoSynth = null;
+        let pianoSequence = null;
+        let useCustomAudio = false;
 
-        // Melodi lembut romantis (tangga nada F Major / D Minor hangat)
-        const romanticNotes = [
-            349.23, 440.00, 523.25, 659.25, // Fmaj7
-            587.33, 523.25, 440.00, 349.23,
-            329.63, 392.00, 493.88, 587.33, // Em7
-            523.25, 493.88, 392.00, 329.63,
-            293.66, 349.23, 440.00, 523.25, // Dm7
-            493.88, 440.00, 349.23, 293.66,
-            261.63, 329.63, 392.00, 493.88, // Cmaj7
-            523.25, 392.00, 329.63, 261.63
+        // Melodi piano romantis bertempo lambat & hangat (arpeggio + melodi)
+        const romanticMelody = [
+            { note: "F4", chord: ["F3", "A3", "C4"] },
+            { note: "A4", chord: null },
+            { note: "C5", chord: null },
+            { note: "E5", chord: null },
+            { note: "D5", chord: ["D3", "F3", "A3"] },
+            { note: "C5", chord: null },
+            { note: "A4", chord: null },
+            { note: "F4", chord: null },
+            { note: "E4", chord: ["C3", "E3", "G3"] },
+            { note: "G4", chord: null },
+            { note: "B4", chord: null },
+            { note: "D5", chord: null },
+            { note: "C5", chord: ["A2", "E3", "A3"] },
+            { note: "B4", chord: null },
+            { note: "G4", chord: null },
+            { note: "E4", chord: null },
+            { note: "D4", chord: ["D3", "F3", "A3"] },
+            { note: "F4", chord: null },
+            { note: "A4", chord: null },
+            { note: "C5", chord: null },
+            { note: "B4", chord: ["G2", "D3", "G3"] },
+            { note: "A4", chord: null },
+            { note: "G4", chord: null },
+            { note: "F4", chord: null },
+            { note: "E4", chord: ["C3", "E3", "G3"] },
+            { note: "G4", chord: null },
+            { note: "C5", chord: null },
+            { note: "G4", chord: null }
         ];
 
-        function playPianoNote(freq) {
-            if (!audioCtx) return;
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
+        function initTonePiano() {
+            if (pianoSynth) return;
+            const reverb = new Tone.Reverb({ decay: 2.8, wet: 0.35 }).toDestination();
+            pianoSynth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: "triangle" },
+                envelope: {
+                    attack: 0.04,
+                    decay: 0.4,
+                    sustain: 0.35,
+                    release: 1.8
+                },
+                volume: -6
+            }).connect(reverb);
 
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(freq, now);
-
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.exponentialRampToValueAtTime(0.08, now + 0.08);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-
-            osc.start(now);
-            osc.stop(now + 1.85);
+            let step = 0;
+            pianoSequence = new Tone.Loop((time) => {
+                const item = romanticMelody[step % romanticMelody.length];
+                pianoSynth.triggerAttackRelease(item.note, "4n", time, 0.85);
+                if (item.chord) {
+                    pianoSynth.triggerAttackRelease(item.chord, "2n", time, 0.45);
+                }
+                step++;
+            }, "4n");
         }
 
-        function startMusic() {
-            if (isPlaying) return;
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        async function startMusic() {
+            const customAudio = document.getElementById("custom-audio");
+            if (useCustomAudio && customAudio && customAudio.src) {
+                try {
+                    await customAudio.play();
+                    isPlaying = true;
+                    updateMusicUI();
+                } catch (err) {
+                    isPlaying = false;
+                    updateMusicUI();
+                }
+                return;
             }
-            if (audioCtx.state === "suspended") {
-                audioCtx.resume();
+
+            try {
+                if (typeof Tone !== "undefined") {
+                    await Tone.start();
+                    initTonePiano();
+                    Tone.Transport.bpm.value = 76;
+                    if (pianoSequence.state !== "started") {
+                        pianoSequence.start(0);
+                    }
+                    Tone.Transport.start();
+                    isPlaying = true;
+                    updateMusicUI();
+                }
+            } catch (e) {
+                isPlaying = false;
+                updateMusicUI();
             }
-            isPlaying = true;
-            updateMusicUI();
-
-            playPianoNote(romanticNotes[noteStep % romanticNotes.length]);
-            noteStep++;
-
-            melodyInterval = setInterval(() => {
-                if (!isPlaying) return;
-                playPianoNote(romanticNotes[noteStep % romanticNotes.length]);
-                noteStep++;
-            }, 650);
         }
 
         function stopMusic() {
+            const customAudio = document.getElementById("custom-audio");
+            if (useCustomAudio && customAudio) {
+                customAudio.pause();
+            } else if (typeof Tone !== "undefined") {
+                Tone.Transport.pause();
+            }
             isPlaying = false;
-            clearInterval(melodyInterval);
             updateMusicUI();
         }
 
@@ -514,6 +450,27 @@
             } else {
                 startMusic();
             }
+        }
+
+        function handleAudioUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Hentikan piano sintetis jika sedang jalan
+            if (typeof Tone !== "undefined" && Tone.Transport.state === "started") {
+                Tone.Transport.stop();
+            }
+
+            const customAudio = document.getElementById("custom-audio");
+            const fileURL = URL.createObjectURL(file);
+            customAudio.src = fileURL;
+            useCustomAudio = true;
+
+            const cleanName = file.name.replace(/\.[^/.]+$/, "");
+            document.getElementById("music-title").textContent = cleanName;
+            document.getElementById("music-subtitle").textContent = "Lagu Pilihan Spesial Kita 🎵";
+
+            startMusic();
         }
 
         function updateMusicUI() {
@@ -534,24 +491,24 @@
            =================================================================== */
         const storyCards = [
             {
-                icon: "🥺💔",
-                title: "Maaf Kalau Aku Sering Bikin Kesal...",
-                body: "Sayang, aku sadar banget akhir-akhir ini aku sering bikin kamu kesel, kadang terkesan jahat, dan suka nggak peka sama perasaan kamu. Maafin sikap aku yang masih suka bikin hati kamu capek ya..."
+                icon: "🥺💌",
+                title: "Sayangg, Aku Mau Ngomong Sesuatu...",
+                body: "Aku harap beb jangan marah dan aku harap kamu mau jawab jujur ya... Emm, ini tentang hubungan kita, Sayangg. Aku bingung dan takut banget sekarang..."
             },
             {
-                icon: "🤯💭",
-                title: "Sebenarnya Aku Cuma Kangen Berat...",
-                body: "Kadang aku sampai pusing sendiri mikirin kamu karena rasa kangenku yang numpuk. Aku sering nungguin kabar dari kamu dan nyariin kamu terus, tapi pas kamu ada, aku malah bingung gimana cara ngungkapinnya."
+                icon: "💔😢",
+                title: "Aku Nggak Mau Hubungan Kita Retak...",
+                body: "Emm... hubungan kita mau dilanjut atau gimana beb? Aku nggak mau hubungan kita berdiri di atas cinta yang retak karena kesalahan aku. Aku benar-benar mau mendapatkan kepercayaan dari pacarku sendiri lagi... Aku nggak mau hubungan kita ngegantung begini sejujurnya."
             },
             {
-                icon: "🙈❤️",
-                title: "Maaf Kalau Sering Ngambek Nggak Jelas",
-                body: "Jujur, setiap kali aku tiba-tiba ngambek atau dingin, itu bukan karena aku benci atau bosan. Justru karena aku sayang banget sama kamu dan pengen diperhatiin lebih sama kamu."
+                icon: "😭🙏",
+                title: "Aku Sudah Kehabisan Cara...",
+                body: "Dari kemarin aku selalu berusaha ngebujuk kamu, tapi aku benar-benar kehabisan cara. Aku sadar semua salahku, dan aku nggak mau kehilangan kamu cuma karena egoku sendiri."
             },
             {
-                icon: "🌷✨",
-                title: "Aku Sayang Kamu, Selalu...",
-                body: "Terima kasih ya sudah sabar ngadepin sifat kekanak-kanakan aku. Aku janji bakal terus belajar buat lebih peka dan nggak bikin kamu sedih lagi. Jangan marah lama-lama ya, cantikku 💖"
+                icon: "🌱💖",
+                title: "Aku Mau Berubah Buat Kamu, Beb",
+                body: "Ketika aku berubah pertama kali nanti, kamu orang pertama beb yang ingin aku perlihatkan perubahanku. Aku tahu aku nggak pandai ngatur kata-kata manis, tapi ini semua yang bisa aku katakan dari hatiku yang paling tulus 🥰🥰"
             }
         ];
 
@@ -626,13 +583,13 @@
            4. GALERI FOTO & LIGHTBOX MODAL (7 FOTO + FITUR UPLOAD LOKAL)
            =================================================================== */
         const galleryData = [
-            { src: "assets/img/1.jpeg", caption: "Si gemas yang bikin aku kangen terus 🐱❤️" },
-            { src: "assets/img/2.jpeg", caption: "Tatapan mata favoritku setiap hari 🥺✨" },
-            { src: "assets/img/3.jpeg", caption: "Jangan ngambek lagi ya cantikku 💖" },
-            { src: "assets/img/4.jpeg", caption: "Lucunya kelewatan, bikin aku makin sayang 🐾" },
-            { src: "assets/img/5.jpeg", caption: "Selalu ada di pikiranku tiap detik 💋🌸" },
-            { src: "assets/img/6.jpeg", caption: "Cantik natural yang nggak pernah ngebosenin 🌷" },
-            { src: "assets/img/7.jpeg", caption: "Kesayangan aku selamanya 🍎💕" }
+            { src: "WhatsApp Image 2026-12-13 at 09.49.17.jpeg", caption: "Si gemas yang bikin aku kangen terus 🐱❤️" },
+            { src: "WhatsApp Image 2026-12-14 at 15.55.32 (1).jpeg", caption: "Tatapan mata favoritku setiap hari 🥺✨" },
+            { src: "WhatsApp Image 2026-12-14 at 15.55.32 (2).jpeg", caption: "Jangan ngambek lagi ya cantikku 💖" },
+            { src: "WhatsApp Image 2026-12-14 at 15.55.32.jpeg", caption: "Lucunya kelewatan, bikin aku makin sayang 🐾" },
+            { src: "WhatsApp Image 2026-12-14 at 15.55.33 (1).jpeg", caption: "Selalu ada di pikiranku tiap detik 💋🌸" },
+            { src: "WhatsApp Image 2026-12-14 at 15.55.33.jpeg", caption: "Cantik natural yang nggak pernah ngebosenin 🌷" },
+            { src: "WhatsApp Image 2026-12-14 at 15.55.34.jpeg", caption: "Kesayangan aku selamanya 🍎💕" }
         ];
 
         const rotations = [
